@@ -1,9 +1,6 @@
 package pobedaAero;
 
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.openqa.selenium.Dimension;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -15,6 +12,11 @@ public class PobedaTests {
     WebDriver driver;
     MainPage mainPage;
     HowerMenu menuItems;
+    TicketSearchPage ticketSearchPage;
+
+    String expectedTitle = "Авиакомпания «Победа» - " +
+            "купить авиабилеты онлайн, дешёвые билеты на самолёт, прямые и трансферные рейсы с пересадками";
+
 
     @BeforeEach
     public void setup(){
@@ -33,18 +35,33 @@ public class PobedaTests {
         driver.quit();
     }
 
+    @DisplayName("Задание 1. Проверка всплывающего окна ПобедаАэро")
     @Test
     public void testPopupWindow(){
         mainPage = new MainPage(driver);
         menuItems = new HowerMenu(driver);
-
-        String expectedTitle = "Авиакомпания «Победа» - " +
-                "купить авиабилеты онлайн, дешёвые билеты на самолёт, прямые и трансферные рейсы с пересадками";
 
         Assertions.assertEquals(expectedTitle, mainPage.checkActualTitle());
         Assertions.assertTrue(mainPage.logoIsDisplayed());
 
         mainPage.hoverInfoMenu();
         Assertions.assertTrue(menuItems.infoHoverIsDisplayed());
+    }
+
+    @DisplayName("Задание 2. Инициализация поиска на сайте ПобедаАэро")
+    @Test
+    public void testInitSearch(){
+        mainPage = new MainPage(driver);
+        ticketSearchPage = new TicketSearchPage(driver);
+
+        Assertions.assertEquals(expectedTitle, mainPage.checkActualTitle());
+        Assertions.assertTrue(mainPage.logoIsDisplayed());
+
+        Assertions.assertTrue(ticketSearchPage.fieldSelectionIsDisplayed());
+
+        ticketSearchPage.enterFromFly("Москва");
+        ticketSearchPage.enterToFly("Сантк-Петербург");
+        ticketSearchPage.clickButtonSearch();
+        Assertions.assertTrue(ticketSearchPage.inputDepartingIsErrorDisplayed());
     }
 }
