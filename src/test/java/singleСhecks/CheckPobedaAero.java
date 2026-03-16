@@ -21,7 +21,7 @@ public class CheckPobedaAero {
 
     @BeforeEach
     public void startBrowser() {
-        System.setProperty("webdriver.chrome.driver", "/Users/RGrishin/Downloads/chromedriver.exe");
+//        System.setProperty("webdriver.chrome.driver", "/Users/RGrishin/Downloads/chromedriver.exe");
         driver = new ChromeDriver();
         driver.manage().deleteAllCookies();
         driver.manage().window().setSize(new Dimension(1920, 1080));

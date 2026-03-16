@@ -16,7 +16,7 @@ public class PikabuSearch {
 
     @BeforeEach
     public void openBrowser() {
-        System.setProperty("webdriver.chrome.driver", "/Users/RGrishin/Downloads/chromedriver.exe");
+//        System.setProperty("webdriver.chrome.driver", "/Users/RGrishin/Downloads/chromedriver.exe");
         driver = new ChromeDriver();
 
         driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(15));
